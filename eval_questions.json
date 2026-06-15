@@ -1,0 +1,182 @@
+[
+  {
+    "id": "A1",
+    "category": "single_hop",
+    "question": "What is naproxen used for?",
+    "gold": "Naproxen is used for rheumatoid arthritis, osteoarthritis, ankylosing spondylitis, polyarticular juvenile idiopathic arthritis, tendonitis, bursitis, acute gout, primary dysmenorrhea, and pain."
+  },
+  {
+    "id": "A2",
+    "category": "single_hop",
+    "question": "What is the dosage form of glimepiride?",
+    "gold": "Oral tablet."
+  },
+  {
+    "id": "A3",
+    "category": "single_hop",
+    "question": "What is salicylic acid used for?",
+    "gold": "Treatment of acne (topical)."
+  },
+  {
+    "id": "A4",
+    "category": "single_hop",
+    "question": "What conditions does trametinib treat?",
+    "gold": "Trametinib treats melanoma, non-small cell lung cancer, anaplastic thyroid cancer, low-grade glioma, and certain solid tumors."
+  },
+  {
+    "id": "A5",
+    "category": "single_hop",
+    "question": "What is methocarbamol used for?",
+    "gold": "Methocarbamol is used as a muscle relaxant for musculoskeletal conditions."
+  },
+  {
+    "id": "B1",
+    "category": "multi_hop",
+    "question": "Which drugs treat osteoarthritis and have GI bleeding as a listed adverse event?",
+    "gold": "Naproxen treats osteoarthritis and lists GI bleeding as an adverse event. (Other NSAIDs in the corpus may also qualify.)"
+  },
+  {
+    "id": "B2",
+    "category": "multi_hop",
+    "question": "Which drugs treat type 2 diabetes and list hypoglycemia as an adverse event?",
+    "gold": "Glimepiride treats type 2 diabetes and lists hypoglycemia as an adverse event."
+  },
+  {
+    "id": "B3",
+    "category": "multi_hop",
+    "question": "List drugs that have a black-box warning AND treat any form of arthritis.",
+    "gold": "Naproxen has a black-box warning (cardiovascular and GI risks) and treats multiple forms of arthritis."
+  },
+  {
+    "id": "B4",
+    "category": "multi_hop",
+    "question": "Which drugs share an active ingredient with naproxen?",
+    "gold": "Drugs containing naproxen as an active ingredient. (Depends on corpus coverage.)"
+  },
+  {
+    "id": "B5",
+    "category": "multi_hop",
+    "question": "Find drugs that treat cancer and have hemorrhage as an adverse event.",
+    "gold": "Trametinib treats melanoma/NSCLC/etc. and lists hemorrhage as an adverse event."
+  },
+  {
+    "id": "C1",
+    "category": "aggregation",
+    "question": "How many drugs in the database treat pain?",
+    "gold": "Count drugs with TREATS relationship to a condition containing 'pain'. Answer depends on corpus."
+  },
+  {
+    "id": "C2",
+    "category": "aggregation",
+    "question": "How many distinct adverse events does naproxen have?",
+    "gold": "Count of HAS_ADVERSE_EVENT relationships from naproxen. Around 19 in a typical extraction."
+  },
+  {
+    "id": "C3",
+    "category": "aggregation",
+    "question": "How many drugs in the corpus have black-box warnings?",
+    "gold": "Count of drugs with HAS_WARNING relationship to a Warning with type='black_box'."
+  },
+  {
+    "id": "C4",
+    "category": "aggregation",
+    "question": "How many drugs are indicated for any form of cancer?",
+    "gold": "Count of drugs with TREATS relationship to conditions containing 'cancer', 'carcinoma', 'tumor', 'melanoma', etc."
+  },
+  {
+    "id": "C5",
+    "category": "aggregation",
+    "question": "What are the top 5 most common adverse events across all drugs?",
+    "gold": "Order AdverseEvent nodes by count of HAS_ADVERSE_EVENT incoming edges. Common ones: nausea, headache, dizziness, rash, fatigue."
+  },
+  {
+    "id": "D1",
+    "category": "negation",
+    "question": "Which drugs treat pain but do NOT list nausea as an adverse event?",
+    "gold": "Drugs with TREATS pain but no HAS_ADVERSE_EVENT to nausea. Corpus-dependent."
+  },
+  {
+    "id": "D2",
+    "category": "negation",
+    "question": "List drugs with warnings that are NOT black-box warnings.",
+    "gold": "Drugs whose only HAS_WARNING relationships have type='standard'."
+  },
+  {
+    "id": "D3",
+    "category": "negation",
+    "question": "Which drugs treat infection but are NOT for topical use?",
+    "gold": "Drugs treating infection where dosage_form is not 'topical'."
+  },
+  {
+    "id": "D4",
+    "category": "negation",
+    "question": "Which drugs cause GI bleeding but do not have a black-box warning?",
+    "gold": "Drugs with HAS_ADVERSE_EVENT to gi bleeding but no HAS_WARNING with type='black_box'."
+  },
+  {
+    "id": "D5",
+    "category": "negation",
+    "question": "Which cancer drugs do NOT list hemorrhage as an adverse event?",
+    "gold": "Cancer-treating drugs without HAS_ADVERSE_EVENT to hemorrhage. Corpus-dependent."
+  },
+  {
+    "id": "E1",
+    "category": "path",
+    "question": "What's the relationship between naproxen and GI bleeding?",
+    "gold": "Naproxen lists GI bleeding as a serious adverse event and has a black-box warning about gastrointestinal risks."
+  },
+  {
+    "id": "E2",
+    "category": "path",
+    "question": "How is trametinib connected to cardiomyopathy?",
+    "gold": "Trametinib lists cardiomyopathy as an adverse event."
+  },
+  {
+    "id": "E3",
+    "category": "path",
+    "question": "What is the connection between glimepiride and diabetic ketoacidosis?",
+    "gold": "Glimepiride is contraindicated in patients with diabetic ketoacidosis."
+  },
+  {
+    "id": "E4",
+    "category": "path",
+    "question": "What conditions might both naproxen and a different NSAID treat in common?",
+    "gold": "Conditions where naproxen and other NSAIDs share TREATS relationships (e.g. pain, arthritis)."
+  },
+  {
+    "id": "E5",
+    "category": "path",
+    "question": "Is there an ingredient shared between povidone-iodine and any other drug in the corpus?",
+    "gold": "Check INTERACTS_WITH or CONTAINS overlaps. Corpus-dependent."
+  },
+  {
+    "id": "F1",
+    "category": "long_tail",
+    "question": "What is silicea used for?",
+    "gold": "Silicea is a homeopathic product; openFDA label may not list a specific indication."
+  },
+  {
+    "id": "F2",
+    "category": "long_tail",
+    "question": "What is benzalkonium chloride used for?",
+    "gold": "Topical antiseptic, hand sanitizer use."
+  },
+  {
+    "id": "F3",
+    "category": "long_tail",
+    "question": "What are the active ingredients in Mekinist?",
+    "gold": "Trametinib is the active ingredient in Mekinist."
+  },
+  {
+    "id": "F4",
+    "category": "long_tail",
+    "question": "Does dabrafenib appear in the corpus, and what does it treat?",
+    "gold": "Dabrafenib may appear as an interacting drug. Coverage depends on the pulled labels."
+  },
+  {
+    "id": "F5",
+    "category": "long_tail",
+    "question": "What dosage form is povidone-iodine?",
+    "gold": "Topical."
+  }
+]

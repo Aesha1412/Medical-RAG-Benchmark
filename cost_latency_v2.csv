@@ -1,0 +1,4 @@
+system,mean_latency,p95_latency,mean_tokens,mean_cost,total_cost
+graph,4.6415,7.8846,1356.0667,0.0004,0.0122
+hybrid,5.6401,9.5417,3792.1333,0.0011,0.0341
+vector,1.351,2.5325,2904.9333,0.0009,0.0261

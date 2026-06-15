@@ -1,0 +1,7 @@
+category,graph,hybrid,vector
+aggregation,40.0,30.0,0.0
+long_tail,40.0,50.0,40.0
+multi_hop,80.0,90.0,40.0
+negation,10.0,30.0,0.0
+path,80.0,80.0,40.0
+single_hop,80.0,90.0,50.0

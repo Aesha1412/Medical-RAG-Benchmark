@@ -1,0 +1,13 @@
+system,category,mean_retries,pct_needing_retry
+graph,aggregation,0.0,0.0
+graph,long_tail,1.0,60.0
+graph,multi_hop,0.4,40.0
+graph,negation,0.0,0.0
+graph,path,0.4,20.0
+graph,single_hop,0.0,0.0
+hybrid,aggregation,0.0,0.0
+hybrid,long_tail,1.0,60.0
+hybrid,multi_hop,0.2,20.0
+hybrid,negation,0.0,0.0
+hybrid,path,0.4,20.0
+hybrid,single_hop,0.0,0.0
